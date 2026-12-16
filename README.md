@@ -64,6 +64,45 @@
 
 ## 🏗️ 시스템 아키텍처
 
+```mermaid
+flowchart LR
+    user["👤 관리자<br/>(웹 브라우저)"]
+
+    subgraph cicd["CI/CD"]
+        direction TB
+        gh["GitHub<br/>develop 브랜치"]
+        actions["GitHub Actions<br/>이미지 빌드"]
+        hub["Docker Hub<br/>backend · frontend 이미지"]
+        gh -->|push| actions
+        actions -->|push| hub
+    end
+
+    subgraph aws["AWS"]
+        subgraph ec2["EC2 (Docker Compose)"]
+            direction TB
+            nginx["Nginx<br/>리버스 프록시"]
+            fe["frontend 컨테이너<br/>React + Vite 정적 파일"]
+            be["backend 컨테이너<br/>FastAPI + SQLAlchemy"]
+            nginx -->|"/"| fe
+            nginx -->|"/api"| be
+        end
+        s3[("S3<br/>업로드 엑셀 파일")]
+        ssm["SSM<br/>Run Command"]
+    end
+
+    db[("PostgreSQL")]
+
+    user -->|HTTP| nginx
+    user -.->|"Presigned URL<br/>파일 직접 업로드"| s3
+    be -->|"Presigned URL 발급 · 파일 조회"| s3
+    be -->|SQL| db
+
+    actions -->|배포 명령| ssm
+    ssm -->|"git reset · compose pull · up"| ec2
+    hub -.->|이미지 pull| ec2
+```
+<br><br><br>
+
 ## 🔗 ERD
 - 실선은 외래키(FK)
 - 점선은 FK 없이 `sku` 등 값으로 연결되는 논리적 관계
