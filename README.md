@@ -1,18 +1,20 @@
 # AdaptSCM
 ### 국가별로 분산된 상품 코드를 통합하고 재고·출고·발주 데이터를 일원화하는 글로벌 상품 관리 시스템
+> AdaptSCM은 국가별로 상이한 상품 코드를 통합하고, 재고·출고·발주·입고 데이터를 한곳에서 관리할 수 있는 통합 공급망 관리(SCM) 서비스입니다.
+
 <br><br><br>
 
 ## 📌 프로젝트 개요
 - 개발 기간 &nbsp; | &nbsp; 2026.03 ~ 2026.08
 - 개발 인원 &nbsp; | &nbsp;1인 개인 프로젝트
 - 담당 범위 &nbsp; | &nbsp; 요구사항 분석, DB 설계, 백엔드·프론트엔드 개발, 인프라 구축 및 배포
-<br><br><br><br>
+<br><br><br><br><br>
 
 ## 🛠️ 기술 스택
 - **Backend**: Python, FastAPI, SQLAlchemy, PostgreSQL, pandas / openpyxl, boto3(S3), python-jose(JWT)
 - **Frontend**: React 18, Vite, axios, ExcelJS / SheetJS, lucide-react
 - **Infra**: Docker Compose, Nginx, AWS EC2 · S3 · SSM, GitHub Actions, Docker Hub
-<br><br><br><br>
+<br><br><br><br><br>
 
 ## ✨ 주요 기능
 1️⃣ **상품 등록 및 국가별 SKU 통합 관리**
@@ -59,15 +61,15 @@
 - 인증된 관리자에 한해 상품·재고·출고·발주 관리 기능 접근 허용
 - 로그인 세션 유효시간 3시간 적용
 - 인증 만료 시 자동 로그아웃 처리
-<br><br><br><br>
+<br><br><br><br><br>
 
 ## 🏗️ 시스템 아키텍처
 <img width="3000" height="2670" alt="image" src="https://github.com/user-attachments/assets/9bea8f2e-52ac-4eae-b5d5-7c5c53774dd6" />
-<br><br><br><br>
+<br><br><br><br><br>
 
 ## 🔗 ERD
 <img width="7782" height="4464" alt="AdaptSCM-ERD drawio (1)" src="https://github.com/user-attachments/assets/afff95f0-ceb7-4f04-be0c-7200f2634d76" />
-<br><br><br><br>
+<br><br><br><br><br>
 
 
 ## 📁 디렉터리 구조
